@@ -186,7 +186,7 @@
     // 10. VALIDACIÓN DEL FORMULARIO
     // ==========================================
 
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async e => {
 
         e.preventDefault();
 
@@ -274,15 +274,104 @@
         }
 
 
-        // Formulario validado correctamente
+        // ==========================================
+// REGISTRO REAL CON SUPABASE
+// ==========================================
 
+if (register) {
+
+    // Evitar envíos repetidos
+    const submitButton = $('submit');
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'CREANDO CUENTA...';
+
+    msg('Registrando usuario...');
+
+    try {
+
+        const { data, error } = await supabaseClient.auth.signUp({
+
+            email: identity.value.trim(),
+
+            password: pw.value,
+
+            options: {
+                data: {
+                    username: user.value.trim()
+                }
+            }
+
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        // Registro enviado correctamente
         msg(
-            register
-                ? '✓ Validaciones superadas. Falta conectar el registro real.'
-                : '✓ Formulario listo. Falta conectar la autenticación real.',
+            '✓ Registro recibido. Revisa tu correo para confirmar la cuenta.',
             true
         );
 
+        // Animación de confirmación
+        $('flash').classList.remove('go');
+
+        void card.offsetWidth;
+
+        $('flash').classList.add('go');
+
+    } catch (error) {
+
+        console.error('Error de registro:', error);
+
+        msg(
+            'No se ha podido completar el registro. ' + error.message
+        );
+
+        impact();
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = 'CREAR CUENTA →';
+
+    }
+
+} else {
+
+    // ==========================================
+    // INICIO DE SESIÓN REAL CON SUPABASE
+    // ==========================================
+
+    const submitButton = $('submit');
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'ENTRANDO AL RING...';
+
+    msg('Comprobando credenciales...');
+
+    try {
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+
+                email: identity.value.trim(),
+
+                password: pw.value
+
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        // Inicio de sesión correcto
+
+        msg(
+            '✓ ¡Bienvenido al ring! Sesión iniciada correctamente.',
+            true
+        );
 
         // Animación de confirmación
 
@@ -291,6 +380,29 @@
         void card.offsetWidth;
 
         $('flash').classList.add('go');
+
+        console.log(
+            'Usuario autenticado:',
+            data.user.id
+        );
+
+    } catch (error) {
+
+        console.error('Error de inicio de sesión:', error);
+
+        msg('Correo o contraseña incorrectos.');
+
+        impact();
+
+    } finally {
+
+        submitButton.disabled = false;
+        submitButton.textContent = 'ENTRAR AL RING →';
+
+    }
+
+}
+
 
     });
 
