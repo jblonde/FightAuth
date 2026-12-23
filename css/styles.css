@@ -1,0 +1,957 @@
+/* ==========================================================
+   1. VARIABLES GLOBALES
+========================================================== */
+
+:root {
+    color-scheme: dark;
+
+    --red: #a92e46;
+    --blue: #38bfff;
+    --ink: #080b12;
+}
+
+
+/* ==========================================================
+   2. ESTILOS GENERALES
+========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background: #080b12;
+    color: #fff;
+
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+}
+
+
+/* ==========================================================
+   3. ESCENARIO PRINCIPAL Y FONDO
+========================================================== */
+
+.scene {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            90deg,
+            #05070b65,
+            #070a107a 55%,
+            #05070b80
+        ),
+        url("../assets/gimnasio.jpg") center / cover fixed;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(320px, 460px);
+
+    align-items: center;
+
+    gap: 6vw;
+    padding: 5vw;
+
+    overflow: hidden;
+}
+
+
+/* Iluminación ambiental */
+
+.scene::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    background:
+        radial-gradient(
+            circle at 18% 20%,
+            #c1446040,
+            transparent 22%
+        ),
+        radial-gradient(
+            circle at 85% 70%,
+            #c1446028,
+            transparent 26%
+        );
+
+    animation: ambient 7s ease-in-out infinite alternate;
+}
+
+
+/* Destello ambiental */
+
+.scene::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            110deg,
+            transparent 35%,
+            #e5a2ad18 49%,
+            transparent 60%
+        );
+
+    background-size: 240% 100%;
+
+    animation: glint 8s ease-in-out infinite;
+}
+
+
+/* ==========================================================
+   4. SECCIÓN INTRODUCTORIA
+========================================================== */
+
+.intro {
+    max-width: 660px;
+
+    animation: rise .9s both;
+}
+
+.eyebrow {
+    color: #c16a7b;
+
+    letter-spacing: .34em;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+
+/* Título principal */
+
+.intro h1 {
+    font-size: clamp(50px, 7.5vw, 116px);
+
+    line-height: .92;
+    letter-spacing: -.075em;
+
+    margin: 22px 0;
+
+    text-shadow: 0 8px 40px #000;
+}
+
+.intro h1 span {
+    color: var(--red);
+}
+
+
+/* Descripción */
+
+.intro p {
+    max-width: 460px;
+
+    color: #c4c9d3;
+
+    line-height: 1.7;
+}
+
+
+/* Etiquetas de disciplinas */
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 9px;
+    margin-top: 30px;
+}
+
+.chips span {
+    border: 1px solid #ffffff35;
+
+    background: #0008;
+
+    padding: 9px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    letter-spacing: .12em;
+}
+
+
+/* ==========================================================
+   5. TARJETA PRINCIPAL
+========================================================== */
+
+.card {
+    position: relative;
+
+    padding: 29px;
+
+    border: 1px solid #ffffff2d;
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #171c2aee,
+            #090b13f2
+        );
+
+    box-shadow:
+        0 30px 100px #000b,
+        0 0 50px #9a273622;
+
+    backdrop-filter: blur(22px);
+
+    animation: rise .9s .12s both;
+
+    overflow: hidden;
+}
+
+
+/* Reflejo animado de la tarjeta */
+
+.card::after {
+    content: "";
+
+    position: absolute;
+    inset: -80%;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            105deg,
+            transparent 47%,
+            #ffffff0c 50%,
+            transparent 53%
+        );
+
+    transform: translateX(-45%);
+
+    animation: cardShine 9s ease-in-out infinite;
+}
+
+
+/* Línea superior luminosa */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0 0 auto;
+
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--red),
+            #ffffff50,
+            var(--blue)
+        );
+
+    box-shadow: 0 0 22px var(--red);
+}
+
+
+/* ==========================================================
+   6. CABECERA DE LA TARJETA
+========================================================== */
+
+.top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 950;
+    letter-spacing: .13em;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.live {
+    font-size: 10px;
+
+    color: #93e5ff;
+
+    letter-spacing: .1em;
+}
+
+
+/* ==========================================================
+   7. ARENA Y GUANTE DE BOXEO
+========================================================== */
+
+.arena {
+    height: 104px;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+}
+
+
+/* Anillos decorativos */
+
+.arena::before,
+.arena::after {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 53px;
+
+    border: 1px solid #a92e465c;
+    border-radius: 50%;
+
+    transform: rotate(-15deg);
+}
+
+.arena::after {
+    width: 220px;
+    height: 75px;
+
+    border-color: #38bfff28;
+
+    transform: rotate(14deg);
+}
+
+
+/* Guante */
+
+.glove {
+    font-size: 64px;
+
+    filter: drop-shadow(0 0 19px #a92e4680);
+
+    animation: float 3s ease-in-out infinite;
+
+    z-index: 1;
+}
+
+
+/* Animación del golpe */
+
+.glove.hit {
+    animation: punch .65s ease-in-out;
+}
+
+.card.hit {
+    animation: shake .48s;
+}
+
+
+/* ==========================================================
+   8. TÍTULOS DEL FORMULARIO
+========================================================== */
+
+.title {
+    text-align: center;
+
+    font-size: 24px;
+    font-weight: 850;
+
+    margin: 2px 0 7px;
+}
+
+.subtitle {
+    text-align: center;
+
+    color: #9ca5b7;
+
+    font-size: 12px;
+
+    margin-bottom: 23px;
+}
+
+
+/* ==========================================================
+   9. PESTAÑAS LOGIN / REGISTRO
+========================================================== */
+
+.tabs {
+    display: flex;
+
+    padding: 5px;
+
+    background: #070a11;
+
+    border: 1px solid #ffffff16;
+    border-radius: 12px;
+
+    margin-bottom: 18px;
+}
+
+.tabs button {
+    flex: 1;
+
+    border: 0;
+
+    background: transparent;
+
+    color: #a7b0bf;
+
+    padding: 12px 6px;
+
+    border-radius: 9px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+}
+
+
+/* Pestaña seleccionada */
+
+.tabs button.active {
+    background:
+        linear-gradient(
+            100deg,
+            #702034,
+            #ad3850
+        );
+
+    color: #fff;
+
+    box-shadow: 0 3px 18px #a92e4644;
+}
+
+
+/* ==========================================================
+   10. CAMPOS DEL FORMULARIO
+========================================================== */
+
+.field {
+    margin: 13px 0;
+}
+
+.field label {
+    display: block;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    letter-spacing: .1em;
+
+    color: #c8cfdb;
+
+    margin-bottom: 8px;
+}
+
+.inputwrap {
+    position: relative;
+}
+
+.field input {
+    width: 100%;
+
+    border: 1px solid #40485b;
+    border-radius: 10px;
+
+    background: #080d17;
+
+    color: #fff;
+
+    padding: 13px 44px 13px 13px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: .2s;
+}
+
+
+/* Campo seleccionado */
+
+.field input:focus {
+    border-color: var(--blue);
+
+    box-shadow: 0 0 0 3px #38bfff1f;
+}
+
+
+/* Campo con error */
+
+.field input.invalid {
+    border-color: var(--red);
+
+    box-shadow: 0 0 0 3px #a92e4622;
+}
+
+
+/* ==========================================================
+   11. BOTÓN MOSTRAR CONTRASEÑA
+========================================================== */
+
+.eye {
+    position: absolute;
+
+    right: 7px;
+    top: 5px;
+
+    background: transparent;
+
+    border: 0;
+
+    color: #aeb8c9;
+
+    padding: 8px;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================================
+   12. MEDIDOR DE SEGURIDAD
+========================================================== */
+
+.meter {
+    height: 5px;
+
+    background: #29303f;
+
+    border-radius: 8px;
+
+    margin-top: 9px;
+
+    overflow: hidden;
+}
+
+.meter div {
+    width: 0;
+    height: 100%;
+
+    background: var(--red);
+
+    transition:
+        width .3s,
+        background .3s;
+}
+
+.hint {
+    font-size: 11px;
+
+    color: #aeb7c8;
+
+    margin-top: 7px;
+
+    line-height: 1.4;
+}
+
+
+/* ==========================================================
+   13. BOTÓN PRINCIPAL
+========================================================== */
+
+.submit {
+    width: 100%;
+
+    border: 0;
+
+    background:
+        linear-gradient(
+            100deg,
+            #752034,
+            #b43a51
+        );
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 900;
+
+    letter-spacing: .15em;
+
+    padding: 16px;
+
+    border-radius: 11px;
+
+    cursor: pointer;
+
+    margin-top: 14px;
+
+    box-shadow: 0 8px 25px #a92e4640;
+
+    transition:
+        transform .2s,
+        filter .2s;
+}
+
+.submit:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+
+/* ==========================================================
+   14. MENSAJES DEL FORMULARIO
+========================================================== */
+
+.message {
+    min-height: 35px;
+
+    padding-top: 12px;
+
+    text-align: center;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #d78a9a;
+}
+
+
+/* Mensaje de éxito */
+
+.message.success {
+    color: #78e5bb;
+}
+
+
+/* ==========================================================
+   15. TEXTOS SECUNDARIOS
+========================================================== */
+
+.fine {
+    text-align: center;
+
+    font-size: 10px;
+
+    color: #858fa2;
+
+    margin-top: 14px;
+}
+
+
+/* ==========================================================
+   16. ELEMENTOS OCULTOS
+========================================================== */
+
+.hidden {
+    display: none;
+}
+
+
+/* ==========================================================
+   17. EFECTOS DE GOLPE
+========================================================== */
+
+/* Elemento que simula el golpe */
+
+.strike {
+    position: absolute;
+
+    pointer-events: none;
+
+    top: 90px;
+    left: -90px;
+
+    font-size: 90px;
+
+    opacity: 0;
+
+    z-index: 5;
+}
+
+.strike.go {
+    animation: strike .65s ease-out;
+}
+
+
+/* Destello del impacto */
+
+.flash {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle,
+            #a92e4655,
+            transparent 60%
+        );
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.flash.go {
+    animation: flash .55s;
+}
+
+
+/* ==========================================================
+   18. RECUPERACIÓN DE CONTRASEÑA
+========================================================== */
+
+.reset {
+    border: 0;
+
+    background: none;
+
+    color: #8edaff;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+
+    font-size: 12px;
+
+    display: block;
+
+    margin: 12px auto 0;
+}
+
+
+/* ==========================================================
+   19. PIE DE PÁGINA
+========================================================== */
+
+.footer {
+    position: fixed;
+
+    bottom: 10px;
+    left: 15px;
+
+    color: #b4b8c4;
+
+    font-size: 10px;
+
+    opacity: .7;
+}
+
+
+/* ==========================================================
+   20. ANIMACIONES
+========================================================== */
+
+
+/* Iluminación ambiental */
+
+@keyframes ambient {
+    to {
+        opacity: .35;
+        filter: brightness(1.5);
+    }
+}
+
+
+/* Destello del escenario */
+
+@keyframes glint {
+    0%, 35% {
+        background-position: 130% 0;
+    }
+
+    65%, 100% {
+        background-position: -130% 0;
+    }
+}
+
+
+/* Reflejo de la tarjeta */
+
+@keyframes cardShine {
+    0%, 35% {
+        transform: translateX(-45%);
+    }
+
+    60%, 100% {
+        transform: translateX(45%);
+    }
+}
+
+
+/* Guante flotando */
+
+@keyframes float {
+    50% {
+        transform: translateY(-9px) rotate(-9deg);
+    }
+}
+
+
+/* Puñetazo */
+
+@keyframes punch {
+    0% {
+        transform:
+            translateX(-50px)
+            rotate(-30deg)
+            scale(.8);
+    }
+
+    55% {
+        transform:
+            translateX(15px)
+            rotate(10deg)
+            scale(1.45);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* Vibración de la tarjeta */
+
+@keyframes shake {
+    20%, 60% {
+        transform: translateX(-8px);
+    }
+
+    40%, 80% {
+        transform: translateX(8px);
+    }
+}
+
+
+/* Golpe lateral */
+
+@keyframes strike {
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(-90px)
+            rotate(-25deg)
+            scale(.5);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 1;
+
+        transform:
+            translateX(300px)
+            rotate(12deg)
+            scale(1.4);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateX(380px)
+            scale(1.7);
+    }
+}
+
+
+/* Destello de impacto */
+
+@keyframes flash {
+    40% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* Aparición de elementos */
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   21. DISEÑO RESPONSIVE
+========================================================== */
+
+@media (max-width: 900px) {
+
+    .scene {
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+
+        padding: 40px 18px;
+    }
+
+    .intro {
+        text-align: center;
+        margin: auto;
+    }
+
+    .intro h1 {
+        font-size: clamp(45px, 12vw, 76px);
+    }
+
+    .intro p {
+        margin: auto;
+    }
+
+    .chips {
+        justify-content: center;
+    }
+
+    .card {
+        max-width: 460px;
+        width: 100%;
+
+        margin: auto;
+    }
+
+    .footer {
+        position: static;
+
+        text-align: center;
+
+        padding: 8px;
+    }
+}
+
+
+/* ==========================================================
+   22. ACCESIBILIDAD
+========================================================== */
+
+/* Desactivar animaciones si el usuario lo solicita */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

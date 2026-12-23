@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!-- ==========================================
+         1. CONFIGURACIÓN GENERAL
+    ========================================== -->
+
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>FIGHT AUTH | Cinematic Edition</title>
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+         2. ESCENARIO PRINCIPAL
+    ========================================== -->
+
+    <main class="scene">
+
+
+        <!-- ==========================================
+             3. PRESENTACIÓN DEL GIMNASIO
+        ========================================== -->
+
+        <section class="intro">
+
+            <div class="eyebrow">
+                THE NEXT ROUND STARTS HERE
+            </div>
+
+            <h1>
+                ENTRA EN<br>
+                EL <span>RING.</span>
+            </h1>
+
+            <p>
+                Cuatro disciplinas. Una mentalidad.
+                Una experiencia de acceso creada para
+                quienes nunca dejan de superarse.
+            </p>
+
+
+            <!-- Disciplinas disponibles -->
+
+            <div class="chips">
+
+                <span>BOXEO</span>
+
+                <span>MUAY THAI</span>
+
+                <span>KICKBOXING</span>
+
+                <span>BJJ</span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             4. TARJETA DE AUTENTICACIÓN
+        ========================================== -->
+
+        <section
+            class="card"
+            id="card"
+            aria-label="Autenticación"
+        >
+
+
+            <!-- ==========================================
+                 5. EFECTOS VISUALES
+            ========================================== -->
+
+            <!-- Destello de impacto -->
+            <div
+                class="flash"
+                id="flash"
+            ></div>
+
+            <!-- Guante que realiza el golpe -->
+            <span
+                class="strike"
+                id="strike"
+                aria-hidden="true"
+            >
+                🥊
+            </span>
+
+
+            <!-- ==========================================
+                 6. CABECERA DE LA TARJETA
+            ========================================== -->
+
+            <div class="top">
+
+                <div class="logo">
+                    FIGHT<span>AUTH</span>
+                </div>
+
+                <div class="live">
+                    ● CINEMATIC EDITION
+                </div>
+
+            </div>
+
+
+            <!-- ==========================================
+                 7. ARENA Y GUANTE ANIMADO
+            ========================================== -->
+
+            <div class="arena">
+
+                <span
+                    class="glove"
+                    id="glove"
+                    aria-hidden="true"
+                >
+                    🥊
+                </span>
+
+            </div>
+
+
+            <!-- ==========================================
+                 8. TÍTULOS DINÁMICOS
+            ========================================== -->
+
+            <h2
+                class="title"
+                id="title"
+            >
+                Vuelve al combate
+            </h2>
+
+            <div
+                class="subtitle"
+                id="subtitle"
+            >
+                Tu próxima ronda empieza aquí
+            </div>
+
+
+            <!-- ==========================================
+                 9. PESTAÑAS LOGIN / REGISTRO
+            ========================================== -->
+
+            <div class="tabs">
+
+                <!-- Iniciar sesión -->
+                <button
+                    id="loginTab"
+                    class="active"
+                    type="button"
+                >
+                    INICIAR SESIÓN
+                </button>
+
+                <!-- Registrarse -->
+                <button
+                    id="registerTab"
+                    type="button"
+                >
+                    REGISTRARSE
+                </button>
+
+            </div>
+
+
+            <!-- ==========================================
+                 10. FORMULARIO PRINCIPAL
+            ========================================== -->
+
+            <form
+                id="form"
+                novalidate
+            >
+
+
+                <!-- ==========================================
+                     11. NOMBRE DE USUARIO
+                     Solo aparece en registro
+                ========================================== -->
+
+                <div
+                    class="field hidden"
+                    id="userField"
+                >
+
+                    <label for="username">
+                        NOMBRE DE USUARIO
+                    </label>
+
+                    <div class="inputwrap">
+
+                        <input
+                            id="username"
+                            autocomplete="username"
+                            maxlength="20"
+                            placeholder="Tu nombre de luchador"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                     12. CORREO ELECTRÓNICO / USUARIO
+                ========================================== -->
+
+                <div class="field">
+
+                    <label
+                        for="identity"
+                        id="identityLabel"
+                    >
+                        CORREO O NOMBRE DE USUARIO
+                    </label>
+
+                    <div class="inputwrap">
+
+                        <input
+                            id="identity"
+                            autocomplete="username"
+                            placeholder="Correo o usuario"
+                            maxlength="254"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                     13. CONTRASEÑA
+                ========================================== -->
+
+                <div class="field">
+
+                    <label for="password">
+                        CONTRASEÑA
+                    </label>
+
+                    <div class="inputwrap">
+
+                        <input
+                            id="password"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Introduce tu contraseña"
+                        >
+
+
+                        <!-- Mostrar / ocultar contraseña -->
+
+                        <button
+                            type="button"
+                            class="eye"
+                            id="eye"
+                            aria-label="Mostrar contraseña"
+                        >
+                            ◉
+                        </button>
+
+                    </div>
+
+
+                    <!-- ==========================================
+                         14. MEDIDOR DE SEGURIDAD
+                         Solo aparece en registro
+                    ========================================== -->
+
+                    <div
+                        id="strengthBox"
+                        class="hidden"
+                    >
+
+                        <div class="meter">
+
+                            <div id="meter"></div>
+
+                        </div>
+
+                        <div
+                            class="hint"
+                            id="strengthHint"
+                        >
+                            Mínimo 12 caracteres.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                     15. CONFIRMAR CONTRASEÑA
+                     Solo aparece en registro
+                ========================================== -->
+
+                <div
+                    class="field hidden"
+                    id="confirmField"
+                >
+
+                    <label for="confirm">
+                        CONFIRMAR CONTRASEÑA
+                    </label>
+
+                    <div class="inputwrap">
+
+                        <input
+                            id="confirm"
+                            type="password"
+                            autocomplete="new-password"
+                            placeholder="Repite la contraseña"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                     16. BOTÓN PRINCIPAL
+                ========================================== -->
+
+                <button
+                    class="submit"
+                    id="submit"
+                    type="submit"
+                >
+                    ENTRAR AL RING →
+                </button>
+
+
+                <!-- ==========================================
+                     17. MENSAJES DE VALIDACIÓN
+                ========================================== -->
+
+                <div
+                    class="message"
+                    id="message"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+
+            <!-- ==========================================
+                 18. RECUPERAR CONTRASEÑA
+            ========================================== -->
+
+            <button
+                type="button"
+                class="reset"
+                id="forgot"
+            >
+                ¿Has olvidado tu contraseña?
+            </button>
+
+
+            <!-- ==========================================
+                 19. AVISO DEL PROTOTIPO
+            ========================================== -->
+
+            <div class="fine">
+                PROTOTIPO INTERACTIVO · NO GUARDA DATOS NI CREA CUENTAS
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         20. PIE DE PÁGINA
+    ========================================== -->
+
+    <div class="footer">
+        Visual in this file was generated with Microsoft Copilot.
+    </div>
+
+
+    <!-- ==========================================
+         21. JAVASCRIPT
+    ========================================== -->
+
+    <script
+        src="js/app.js"
+        defer
+    ></script>
+
+</body>
+
+</html>
