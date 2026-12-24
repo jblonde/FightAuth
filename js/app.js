@@ -368,18 +368,81 @@ if (register) {
 
         // Inicio de sesión correcto
 
-        msg(
-            '✓ ¡Bienvenido al ring! Sesión iniciada correctamente.',
-            true
-        );
+        // ==========================================
+// INICIO DE SESIÓN CORRECTO
+// ==========================================
 
-        // Animación de confirmación
+// Mostrar mensaje de bienvenida
+msg(
+    '✓ ¡Bienvenido al ring! Sesión iniciada correctamente.',
+    true
+);
 
-        $('flash').classList.remove('go');
+// ==========================================
+// DESTELLO CINEMATOGRÁFICO ROJO CEREZA
+// ==========================================
 
-        void card.offsetWidth;
+// Reiniciar la animación si ya se ejecutó
+card.classList.remove('victory-shine');
 
-        $('flash').classList.add('go');
+// Forzar actualización visual
+void card.offsetWidth;
+
+// Activar el destello
+card.classList.add('victory-shine');
+
+// Recuperar el reflejo habitual al terminar
+card.addEventListener('animationend', function finalizarDestello(event) {
+
+    if (event.animationName !== 'victoryShine') {
+        return;
+    }
+
+    card.classList.remove('victory-shine');
+
+    card.removeEventListener('animationend', finalizarDestello);
+
+});
+
+// ==========================================
+// DESTELLO DE CONFIRMACIÓN ORIGINAL
+// ==========================================
+
+$('flash').classList.remove('go');
+
+void card.offsetWidth;
+
+$('flash').classList.add('go');
+
+// ==========================================
+// COMBINACIÓN DE TRES PUÑETAZOS
+// ==========================================
+
+const glove = $('glove');
+
+// Reiniciar animación anterior
+glove.classList.remove('victory-combo');
+
+// Forzar actualización visual
+void glove.offsetWidth;
+
+// Ejecutar combinación de golpes
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    glove.classList.add('victory-combo');
+}
+
+// Recuperar animación flotante al finalizar
+glove.addEventListener('animationend', function finalizarCombo(event) {
+
+    if (event.animationName !== 'victoryCombo') {
+        return;
+    }
+
+    glove.classList.remove('victory-combo');
+
+    glove.removeEventListener('animationend', finalizarCombo);
+
+});
 
         console.log(
             'Usuario autenticado:',
